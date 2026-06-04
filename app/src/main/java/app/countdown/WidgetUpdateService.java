@@ -20,7 +20,7 @@ import android.os.Looper;
  */
 public class WidgetUpdateService extends Service {
 
-    private static final long UPDATE_INTERVAL_MS = 60_000L; // 1 minute
+    private static final long UPDATE_INTERVAL_MS = 1_000L; // 1 minute
 
     private Handler  handler;
     private Runnable updateRunnable;

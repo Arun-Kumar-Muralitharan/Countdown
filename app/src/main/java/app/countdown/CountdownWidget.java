@@ -69,6 +69,7 @@ public class CountdownWidget extends AppWidgetProvider {
             views.setTextViewText(R.id.widgetDays,    "--");
             views.setTextViewText(R.id.widgetHours,   "--");
             views.setTextViewText(R.id.widgetMinutes, "--");
+            views.setTextViewText(R.id.widgetSeconds, "--");
         } else {
             long diff = targetMillis - System.currentTimeMillis();
 
@@ -81,11 +82,13 @@ public class CountdownWidget extends AppWidgetProvider {
                 long days  = TimeUnit.MILLISECONDS.toDays(diff);
                 long hours = TimeUnit.MILLISECONDS.toHours(diff)   % 24;
                 long mins  = TimeUnit.MILLISECONDS.toMinutes(diff)  % 60;
+                long secs = TimeUnit.MILLISECONDS.toSeconds(diff) % 60;
 
                 // Pad single digits with a leading zero for a clean look
                 views.setTextViewText(R.id.widgetDays,    String.valueOf(days));
                 views.setTextViewText(R.id.widgetHours,   String.format("%02d", hours));
                 views.setTextViewText(R.id.widgetMinutes, String.format("%02d", mins));
+                views.setTextViewText(R.id.widgetSeconds, String.format("%02d", secs));
             }
         }
 

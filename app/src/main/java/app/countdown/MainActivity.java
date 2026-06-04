@@ -155,8 +155,10 @@ public class MainActivity extends AppCompatActivity {
         long days  = TimeUnit.MILLISECONDS.toDays(diff);
         long hours = TimeUnit.MILLISECONDS.toHours(diff)  % 24;
         long mins  = TimeUnit.MILLISECONDS.toMinutes(diff) % 60;
+        long secs  = TimeUnit.MILLISECONDS.toSeconds(diff) % 60;
 
-        String countdown = days + "d  " + hours + "h  " + mins + "m";
+
+        String countdown = days + "d  " + hours + "h  " + mins + "m" + secs + "s";
         tvLiveCountdown.setText(countdown);
     }
 
